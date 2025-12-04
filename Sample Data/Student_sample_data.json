@@ -1,0 +1,51 @@
+
+
+
+{
+  "personalInfo": {
+    "firstName": "Rahul",
+    "lastName": "Sharma",
+    "email": "rahul.9sharma@college.edu",
+    "phone": "9876543210",
+    "dateOfBirth": "2002-05-15",
+    "gender": "Male",
+    "address": {
+      "street": "123 College Road",
+      "city": "Bijnor",
+      "state": "Uttar Pradesh",
+      "pincode": "246701"
+    }
+  },
+  "academicInfo": {
+    "enrollmentNumber": "21BCS00001",
+    "course": "B.Tech",
+    "branch": "Computer Science Engineering",
+    "semester": 6,
+    "yearOfAdmission": 2021,
+    "expectedGraduationYear": 2025,
+    "cgpa": 8.5,
+    "backlogs": 0
+  },
+  "previousEducation": {
+    "XthMarks": {
+      "percentage": 85.5,
+      "board": "CBSE",
+      "yearOfPassing": 2018
+    },
+    "XIIthMarks": {
+      "percentage": 88.0,
+      "board": "CBSE",
+      "stream": "Science",
+      "yearOfPassing": 2020
+    },
+    "diploma": {
+      "hasCompleted": false
+    }
+  },
+  "placementInfo": {
+    "isPlacementEligible": true
+  },
+  "accountInfo": {
+    "password": "SecurePass@123"
+  }
+}
