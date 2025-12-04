@@ -4,14 +4,14 @@
 {
   "personalInfo": {
     "firstName": "Rahul",
-    "lastName": "Sharma",
-    "email": "rahul.9sharma@college.edu",
+    "lastName": "Singh",
+    "email": "rahul.singh@college.edu",
     "phone": "9876543210",
     "dateOfBirth": "2002-05-15",
     "gender": "Male",
     "address": {
       "street": "123 College Road",
-      "city": "Bijnor",
+      "city": "Noida",
       "state": "Uttar Pradesh",
       "pincode": "246701"
     }
