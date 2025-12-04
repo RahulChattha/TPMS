@@ -171,7 +171,7 @@ const studentSchema = new Schema({
     }
   }
 }, {
-  timestamps: true // Adds createdAt and updatedAt
+  timestamps: true  // Adds createdAt and updatedAt
 });
 
 // Indexes for better query performance
