@@ -1,4 +1,4 @@
-
+// Path:-  http://localhost:3000/registration/student //
 'use client';
 
 import { useState } from 'react';
