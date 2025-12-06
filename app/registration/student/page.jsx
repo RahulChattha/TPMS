@@ -99,6 +99,7 @@ export default function StudentRegistrationForm() {
     }
 
     // Prepare data for API (remove confirmPassword)
+
     const submitData = {
       ...formData,
       accountInfo: {
@@ -107,7 +108,7 @@ export default function StudentRegistrationForm() {
     };
 
     try {
-      const response = await fetch('/api/auth/student/register', {
+      const response = await fetch('/api/Auth/student/registration', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -404,8 +405,8 @@ export default function StudentRegistrationForm() {
                   </label>
                   <input
                     type="number"
-                    min="2000"
-                    max="2030"
+                    //min="2000"
+                    //max="2030"
                     value={formData.previousEducation.XthMarks.yearOfPassing}
                     onChange={(e) => handleChange('previousEducation', 'XthMarks', parseInt(e.target.value), 'yearOfPassing')}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
