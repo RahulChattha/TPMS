@@ -108,7 +108,7 @@ export default function StudentRegistrationForm() {
     };
 
     try {
-      const response = await fetch('/api/Auth/student/registration', {
+      const response = await fetch('/api/Auth/student/registratio', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
