@@ -220,7 +220,7 @@ export default function HomePage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
-                  href="/register/student"
+                  href="/registration/student"
                   className="inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl"
                 >
                   Register Now
@@ -357,90 +357,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* User Type Cards */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Join Us Today</h2>
-            <p className="text-xl text-gray-600">Choose your role and get started</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-
-            {/* Student Card */}
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition-transform">
-              <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-8 text-white">
-                <div className="text-5xl mb-4">🎓</div>
-                <h3 className="text-2xl font-bold">Students</h3>
-              </div>
-              <div className="p-6">
-                <ul className="space-y-3 mb-6">
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-green-500 mt-1 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">Apply to multiple companies</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-green-500 mt-1 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">Track application status</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-green-500 mt-1 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">Access training programs</span>
-                  </li>
-                </ul>
-                <Link
-                  href="/register/student"
-                  className="block w-full bg-blue-600 text-white text-center py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-                >
-                  Register as Student
-                </Link>
-              </div>
-            </div>
-
-            {/* Company Card */}
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:scale-105 transition-transform">
-              <div className="bg-gradient-to-r from-green-500 to-green-600 px-6 py-8 text-white">
-                <div className="text-5xl mb-4">🏢</div>
-                <h3 className="text-2xl font-bold">Companies</h3>
-              </div>
-              <div className="p-6">
-                <ul className="space-y-3 mb-6">
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-green-500 mt-1 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">Post job opportunities</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-green-500 mt-1 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">Access talent database</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-green-500 mt-1 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">Schedule interviews</span>
-                  </li>
-                </ul>
-                <Link
-                  href="/register/company"
-                  className="block w-full bg-green-600 text-white text-center py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
-                >
-                  Register as Company
-                </Link>
-              </div>
-            </div>
-
-            </div>
-            </div>
-            </section>
+      
 
             {/* Testimonials Section */}
   <section id="testimonials" className="py-20 bg-white">
@@ -510,7 +427,7 @@ export default function HomePage() {
         <div>
           <h4 className="font-semibold mb-4">For Students</h4>
           <ul className="space-y-2">
-            <li><Link href="/register/student" className="text-gray-400 hover:text-white">Register</Link></li>
+            <li><Link href="/registration/student" className="text-gray-400 hover:text-white">Register</Link></li>
             <li><Link href="/login/student" className="text-gray-400 hover:text-white">Login</Link></li>
             <li><a href="#" className="text-gray-400 hover:text-white">Browse Jobs</a></li>
             <li><a href="#" className="text-gray-400 hover:text-white">Training</a></li>
