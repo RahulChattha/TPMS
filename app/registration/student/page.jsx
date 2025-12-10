@@ -108,7 +108,7 @@ export default function StudentRegistrationForm() {
     };
 
     try {
-      const response = await fetch('/api/Auth/student/registratio', {
+      const response = await fetch('/api/Auth/student/registration', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -121,7 +121,7 @@ export default function StudentRegistrationForm() {
       if (response.ok) {
         setSuccess('Registration successful! Redirecting to login...');
         setTimeout(() => {
-          router.push('/login');
+          router.push('/login/student');
         }, 2000);
       } else {
         setError(data.error || 'Registration failed');
@@ -312,8 +312,8 @@ export default function StudentRegistrationForm() {
                   <input
                     type="number"
                     required
-                    min="2000"
-                    max="2030"
+                    //min="2000"
+                    //max="2030"
                     value={formData.academicInfo.yearOfAdmission}
                     onChange={(e) => handleChange('academicInfo', 'yearOfAdmission', parseInt(e.target.value))}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -483,7 +483,11 @@ export default function StudentRegistrationForm() {
               </div>
             </div>
 
+
+
             {/* Submit Button */}
+
+
             <div className="flex justify-center">
               <button
                 type="submit"
@@ -498,7 +502,7 @@ export default function StudentRegistrationForm() {
           <div className="mt-6 text-center">
             <p className="text-sm text-gray-600">
               Already have an account?{' '}
-              <a href="/login" className="text-blue-600 hover:text-blue-700 font-medium">
+              <a href="/login/student" className="text-blue-600 hover:text-blue-700 font-medium">
                 Login here
               </a>
             </p>

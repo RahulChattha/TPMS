@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import { connectDb } from '../../../../../helper/db';
 import { Student } from '../../../../../models/student';
-//import bcrypt from 'bcryptjs';
+import bcrypt from 'bcryptjs';
 
 /**
  * POST: Register a new student
- * @route POST /api/auth/student/register
+ * @route POST /api/Auth/student/register
  * @access Public
  */
 export async function POST(request) {
@@ -115,8 +115,8 @@ export async function POST(request) {
     }
 
     // Hash password
-    //const salt = await bcrypt.genSalt(10);
-    //const hashedPassword = await bcrypt.hash(body.accountInfo.password, salt);
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(body.accountInfo.password, salt);
 
     // Prepare student data
     const studentData = {
@@ -182,20 +182,20 @@ export async function POST(request) {
     await newStudent.save();
 
     // Remove password from response
-    //const studentResponse = newStudent.toObject();
-    //delete studentResponse.accountInfo.password;
+    const studentResponse = newStudent.toObject();
+    delete studentResponse.accountInfo.password;
 
     // Return success response
     return NextResponse.json(
       {
         message: 'Student registered successfully',
-        // data: {
-        //   id: studentResponse._id,
-        //   email: studentResponse.personalInfo.email,
-        //   enrollmentNumber: studentResponse.academicInfo.enrollmentNumber,
-        //   fullName: `${studentResponse.personalInfo.firstName} ${studentResponse.personalInfo.lastName}`,
-        //   isVerified: studentResponse.accountInfo.isVerified
-        // }
+        data: {
+          id: studentResponse._id,
+          email: studentResponse.personalInfo.email,
+          enrollmentNumber: studentResponse.academicInfo.enrollmentNumber,
+          fullName: `${studentResponse.personalInfo.firstName} ${studentResponse.personalInfo.lastName}`,
+          isVerified: studentResponse.accountInfo.isVerified
+        }
       },
       { status: 201 }
     );
