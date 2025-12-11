@@ -1,4 +1,5 @@
 // Path: app/login/student/page.jsx
+
 'use client';
 
 import { useState } from 'react';
@@ -254,7 +255,7 @@ export default function StudentLoginPage() {
             {/* Register Link */}
             <div className="mt-6">
               <Link
-                href="/register/student"
+                href="/registration/student"
                 className="w-full flex justify-center py-3 px-4 border border-blue-600 rounded-md shadow-sm text-sm font-medium text-blue-600 bg-white hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
               >
                 Create new account
