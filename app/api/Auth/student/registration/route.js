@@ -170,7 +170,7 @@ export async function POST(request) {
         placedCompany: {}
       },
       accountInfo: {
-        password: body.accountInfo.password,
+        password: hashedPassword,
         isActive: true,
         isVerified: false,
         lastLogin: null
@@ -208,7 +208,7 @@ export async function POST(request) {
 
 
     if (error.code === 11000) {
-      const field = Object.keys(error.keyPattern)[0];
+      const field = PasswordObject.keys(error.keyPattern)[0];
       return NextResponse.json(
         {
           message: 'Duplicate entry',

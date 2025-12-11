@@ -165,7 +165,7 @@ export async function GET(request) {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     // Connect to database
-    await connectDB();
+    await connectDb();
 
     // Get student data
     const student = await Student.findById(decoded.userId).select('-accountInfo.password');
