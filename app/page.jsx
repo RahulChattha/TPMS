@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [loginDropdownOpen, setLoginDropdownOpen] = useState(false);
 
   const stats = [
     { label: 'Active Students', value: '2,500+' },
@@ -144,12 +145,41 @@ export default function HomePage() {
               <a href="#faq" className="text-gray-700 hover:text-blue-600 transition-colors">
                 FAQ
               </a>
-              <Link
-                href="/login/student"
-                className="text-gray-700 hover:text-blue-600 transition-colors font-medium"
-              >
-                Login
-              </Link>
+              
+              {/* Login Dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setLoginDropdownOpen(!loginDropdownOpen)}
+                  className="text-gray-700 hover:text-blue-600 transition-colors font-medium flex items-center"
+                >
+                  Login
+                  <svg className={`ml-1 w-4 h-4 transform transition-transform ${loginDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                </button>
+                
+                {loginDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50 overflow-hidden">
+                    <Link
+                      href="/login/student"
+                      className="block px-4 py-3 text-gray-700 hover:bg-blue-50 transition-colors border-b border-gray-100"
+                      onClick={() => setLoginDropdownOpen(false)}
+                    >
+                      <div className="font-semibold text-blue-600">Student Login</div>
+                      <div className="text-sm text-gray-600">Continue as student</div>
+                    </Link>
+                    <Link
+                      href="/login/admin"
+                      className="block px-4 py-3 text-gray-700 hover:bg-purple-50 transition-colors"
+                      onClick={() => setLoginDropdownOpen(false)}
+                    >
+                      <div className="font-semibold text-purple-600">Admin Login</div>
+                      <div className="text-sm text-gray-600">Continue as admin/TPO</div>
+                    </Link>
+                  </div>
+                )}
+              </div>
+              
               <Link
                 href="/registration/student"
                 className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium"
@@ -192,10 +222,19 @@ export default function HomePage() {
               <a href="#faq" className="block px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-md">
                 FAQ
               </a>
-              <Link href="/login/student" className="block px-3 py-2 text-gray-700 hover:bg-gray-50 rounded-md">
-                Login
-              </Link>
-              <Link href="/register/student" className="block px-3 py-2 bg-blue-600 text-white rounded-md">
+              
+              {/* Mobile Login Options */}
+              <div className="border-t border-gray-200 mt-2 pt-2">
+                <div className="px-3 py-2 text-sm font-semibold text-gray-900 mb-2">Login</div>
+                <Link href="/login/student" className="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded-md mx-2 border border-blue-600 rounded-lg">
+                  <div className="font-medium text-blue-600">Student Login</div>
+                </Link>
+                <Link href="/login/admin" className="block px-3 py-2 text-gray-700 hover:bg-purple-50 rounded-md mx-2 mt-2 border border-purple-600 rounded-lg">
+                  <div className="font-medium text-purple-600">Admin Login</div>
+                </Link>
+              </div>
+              
+              <Link href="/registration/student" className="block px-3 py-2 bg-blue-600 text-white rounded-md">
                 Get Started
               </Link>
             </div>
@@ -408,7 +447,7 @@ export default function HomePage() {
             {/* Footer */}
   <footer className="bg-gray-900 text-white py-12">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid md:grid-cols-4 gap-8 mb-8">
+      <div className="grid md:grid-cols-5 gap-8 mb-8">
         <div>
           <h3 className="text-xl font-bold mb-4">PlacementHub</h3>
           <p className="text-gray-400">
@@ -431,6 +470,15 @@ export default function HomePage() {
             <li><Link href="/login/student" className="text-gray-400 hover:text-white">Login</Link></li>
             <li><a href="#" className="text-gray-400 hover:text-white">Browse Jobs</a></li>
             <li><a href="#" className="text-gray-400 hover:text-white">Training</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-4">For Admin</h4>
+          <ul className="space-y-2">
+            <li><Link href="/login/admin" className="text-gray-400 hover:text-white">Admin Login</Link></li>
+            <li><a href="#" className="text-gray-400 hover:text-white">Manage Students</a></li>
+            <li><a href="#" className="text-gray-400 hover:text-white">View Reports</a></li>
+            <li><a href="#" className="text-gray-400 hover:text-white">Support</a></li>
           </ul>
         </div>
         <div>

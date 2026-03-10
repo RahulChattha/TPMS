@@ -1,0 +1,2 @@
+email -> Rahul@admin.com
+Pass -> Pass123
