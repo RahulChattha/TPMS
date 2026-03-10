@@ -175,8 +175,7 @@ const studentSchema = new Schema({
 });
 
 // Indexes for better query performance
-studentSchema.index({ 'personalInfo.email': 1 });
-studentSchema.index({ 'academicInfo.enrollmentNumber': 1 });
+// Note: email and enrollmentNumber already have indexes from unique: true
 studentSchema.index({ 'academicInfo.branch': 1 });
 studentSchema.index({ 'placementInfo.placementStatus': 1 });
 

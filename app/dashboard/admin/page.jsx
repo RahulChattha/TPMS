@@ -207,10 +207,13 @@ export default function AdminDashboard() {
           <div className="bg-white rounded-lg shadow p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <button className="text-left px-4 py-3 bg-purple-50 hover:bg-purple-100 rounded-md transition-colors">
+              <Link 
+                href="/dashboard/admin/manage-students"
+                className="text-left px-4 py-3 bg-purple-50 hover:bg-purple-100 rounded-md transition-colors block"
+              >
                 <div className="font-medium text-purple-900">Manage Students</div>
                 <div className="text-sm text-purple-600">View all students</div>
-              </button>
+              </Link>
               <Link 
                 href="/dashboard/admin/post-opportunity"
                 className="text-left px-4 py-3 bg-blue-50 hover:bg-blue-100 rounded-md transition-colors block"
@@ -218,10 +221,13 @@ export default function AdminDashboard() {
                 <div className="font-medium text-blue-900">Post Opportunity</div>
                 <div className="text-sm text-blue-600">Register companies</div>
               </Link>
-              <button className="text-left px-4 py-3 bg-green-50 hover:bg-green-100 rounded-md transition-colors">
+              <Link 
+                href="/dashboard/admin/statistics"
+                className="text-left px-4 py-3 bg-green-50 hover:bg-green-100 rounded-md transition-colors block"
+              >
                 <div className="font-medium text-green-900">View Statistics</div>
                 <div className="text-sm text-green-600">Check analytics</div>
-              </button>
+              </Link>
             </div>
           </div>
         </div>
