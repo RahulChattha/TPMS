@@ -9,6 +9,7 @@ export default function AdminDashboard() {
   const router = useRouter();
   const [adminData, setAdminData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [adminDropdownOpen, setAdminDropdownOpen] = useState(false);
 
   // Check if admin is logged in
   useEffect(() => {
@@ -72,15 +73,67 @@ export default function AdminDashboard() {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-gray-700 font-medium">
-                {adminData.name}
-              </span>
-              <button
-                onClick={handleLogout}
-                className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
-              >
-                Logout
-              </button>
+              {/* Admin Profile Dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setAdminDropdownOpen(!adminDropdownOpen)}
+                  className="flex items-center space-x-2 text-gray-700 hover:text-purple-600 transition-colors"
+                >
+                  <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                    <svg className="h-6 w-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                  </div>
+                  <span className="font-medium hidden sm:inline">{adminData.name}</span>
+                  <svg className={`w-4 h-4 transform transition-transform ${adminDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                </button>
+
+                {adminDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-xl z-50 border border-gray-200">
+                    <div className="px-4 py-3 border-b border-gray-200">
+                      <p className="text-sm text-gray-600">Admin Profile</p>
+                    </div>
+                    <div className="px-4 py-4 space-y-3">
+                      <div className="flex justify-between items-start">
+                        <span className="text-gray-600 text-sm">Name:</span>
+                        <span className="font-medium text-gray-900 text-right">{adminData.name}</span>
+                      </div>
+                      <div className="flex justify-between items-start">
+                        <span className="text-gray-600 text-sm">Email:</span>
+                        <span className="font-medium text-gray-900 text-right text-xs">{adminData.email}</span>
+                      </div>
+                      <div className="flex justify-between items-start">
+                        <span className="text-gray-600 text-sm">Phone:</span>
+                        <span className="font-medium text-gray-900">{adminData.phone}</span>
+                      </div>
+                      <div className="flex justify-between items-start">
+                        <span className="text-gray-600 text-sm">Department:</span>
+                        <span className="font-medium text-gray-900">{adminData.department || 'N/A'}</span>
+                      </div>
+                      <div className="flex justify-between items-start">
+                        <span className="text-gray-600 text-sm">Status:</span>
+                        <span className={`text-xs font-medium px-2 py-1 rounded-full ${
+                          adminData.isActive 
+                            ? 'bg-green-100 text-green-800' 
+                            : 'bg-red-100 text-red-800'
+                        }`}>
+                          {adminData.isActive ? 'Active' : 'Inactive'}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="border-t border-gray-200 px-4 py-2">
+                      <button
+                        onClick={handleLogout}
+                        className="w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors text-sm font-medium"
+                      >
+                        Logout
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -88,15 +141,6 @@ export default function AdminDashboard() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Welcome Section */}
-        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg shadow p-6 mb-6 text-white">
-          <h2 className="text-2xl font-bold mb-2">
-            Welcome back, {adminData.name}!
-          </h2>
-          <p className="text-purple-100">
-            {adminData.department} • {adminData.email}
-          </p>
-        </div>
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
@@ -158,58 +202,20 @@ export default function AdminDashboard() {
         </div>
 
         {/* Admin Profile & Quick Actions */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          {/* Admin Profile Card */}
-          <div className="lg:col-span-2 bg-white rounded-lg shadow p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Admin Information</h3>
-            <div className="space-y-4">
-              <div className="flex justify-between border-b pb-3">
-                <span className="text-gray-600">Name:</span>
-                <span className="font-medium text-gray-900">{adminData.name}</span>
-              </div>
-              <div className="flex justify-between border-b pb-3">
-                <span className="text-gray-600">Email:</span>
-                <span className="font-medium text-gray-900">{adminData.email}</span>
-              </div>
-              <div className="flex justify-between border-b pb-3">
-                <span className="text-gray-600">Phone:</span>
-                <span className="font-medium text-gray-900">{adminData.phone}</span>
-              </div>
-              <div className="flex justify-between border-b pb-3">
-                <span className="text-gray-600">Department:</span>
-                <span className="font-medium text-gray-900">{adminData.department || 'N/A'}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-600">Status:</span>
-                <span className={`font-medium px-3 py-1 rounded-full text-sm ${
-                  adminData.isActive 
-                    ? 'bg-green-100 text-green-800' 
-                    : 'bg-red-100 text-red-800'
-                }`}>
-                  {adminData.isActive ? 'Active' : 'Inactive'}
-                </span>
-              </div>
-            </div>
-            <div className="mt-6">
-              <button className="w-full bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition-colors">
-                Edit Profile
-              </button>
-            </div>
-          </div>
-
+        <div className="mb-6">
           {/* Quick Actions */}
           <div className="bg-white rounded-lg shadow p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
-            <div className="space-y-3">
-              <button className="w-full text-left px-4 py-3 bg-purple-50 hover:bg-purple-100 rounded-md transition-colors">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <button className="text-left px-4 py-3 bg-purple-50 hover:bg-purple-100 rounded-md transition-colors">
                 <div className="font-medium text-purple-900">Manage Students</div>
                 <div className="text-sm text-purple-600">View all students</div>
               </button>
-              <button className="w-full text-left px-4 py-3 bg-blue-50 hover:bg-blue-100 rounded-md transition-colors">
+              <button className="text-left px-4 py-3 bg-blue-50 hover:bg-blue-100 rounded-md transition-colors">
                 <div className="font-medium text-blue-900">Manage Companies</div>
                 <div className="text-sm text-blue-600">Register companies</div>
               </button>
-              <button className="w-full text-left px-4 py-3 bg-green-50 hover:bg-green-100 rounded-md transition-colors">
+              <button className="text-left px-4 py-3 bg-green-50 hover:bg-green-100 rounded-md transition-colors">
                 <div className="font-medium text-green-900">View Statistics</div>
                 <div className="text-sm text-green-600">Check analytics</div>
               </button>
