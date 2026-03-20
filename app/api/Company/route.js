@@ -252,7 +252,7 @@ export async function GET(request) {
 
     // Get companies with pagination
     const companies = await Company.find(filter)
-      .select('-appliedStudents -selectedStudents')
+      .select('companyName description jobDetails packageDetails eligibilityCriteria timeline status appliedStudents')
       .sort({ 'timeline.registrationEndDate': -1 })
       .skip(skip)
       .limit(limit)

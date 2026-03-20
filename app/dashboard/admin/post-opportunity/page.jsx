@@ -42,7 +42,7 @@ export default function PostOpportunityPage() {
       graduationYear: ''
     },
     timeline: {
-      registrationStartDate: '',
+      registrationStartDate: new Date().toISOString().split('T')[0], // Set to today's date
       registrationEndDate: '',
       driveDate: ''
     },
@@ -188,7 +188,7 @@ export default function PostOpportunityPage() {
             graduationYear: ''
           },
           timeline: {
-            registrationStartDate: '',
+            registrationStartDate: new Date().toISOString().split('T')[0], // Reset to today's date
             registrationEndDate: '',
             driveDate: ''
           },
@@ -291,7 +291,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="text"
                   name="companyName"
-                  placeholder="e.g., TCS, Google, Microsoft"
                   value={companyFormData.companyName}
                   onChange={handleCompanyFormChange}
                   required
@@ -303,7 +302,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="text"
                   name="industry"
-                  placeholder="e.g., IT, Finance, Manufacturing"
                   value={companyFormData.industry}
                   onChange={handleCompanyFormChange}
                   required
@@ -328,7 +326,6 @@ export default function PostOpportunityPage() {
               <input
                 type="url"
                 name="website"
-                placeholder="https://www.company.com"
                 value={companyFormData.website}
                 onChange={handleCompanyFormChange}
                 className="w-full px-3 py-2 border-2 border-blue-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
@@ -352,7 +349,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="text"
                   name="jobDetails.jobRole"
-                  placeholder="e.g., Software Engineer, Data Scientist"
                   value={companyFormData.jobDetails.jobRole}
                   onChange={handleCompanyFormChange}
                   required
@@ -429,7 +425,6 @@ export default function PostOpportunityPage() {
                   type="number"
                   step="0.1"
                   name="packageDetails.ctc"
-                  placeholder="e.g., 8.5"
                   value={companyFormData.packageDetails.ctc}
                   onChange={handleCompanyFormChange}
                   required
@@ -442,7 +437,6 @@ export default function PostOpportunityPage() {
                   type="number"
                   step="0.1"
                   name="packageDetails.baseSalary"
-                  placeholder="e.g., 6.5"
                   value={companyFormData.packageDetails.baseSalary}
                   onChange={handleCompanyFormChange}
                   className="w-full px-3 py-2 border-2 border-yellow-200 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all"
@@ -470,7 +464,6 @@ export default function PostOpportunityPage() {
                   <input
                     type="number"
                     name="packageDetails.bond.duration"
-                    placeholder="e.g., 2"
                     value={companyFormData.packageDetails.bond.duration}
                     onChange={handleCompanyFormChange}
                     className="w-full px-3 py-2 border-2 border-yellow-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all"
@@ -481,7 +474,6 @@ export default function PostOpportunityPage() {
                   <input
                     type="number"
                     name="packageDetails.bond.amount"
-                    placeholder="e.g., 100000"
                     value={companyFormData.packageDetails.bond.amount}
                     onChange={handleCompanyFormChange}
                     className="w-full px-3 py-2 border-2 border-yellow-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all"
@@ -508,7 +500,6 @@ export default function PostOpportunityPage() {
                   type="number"
                   step="0.1"
                   name="eligibilityCriteria.minimumCGPA"
-                  placeholder="e.g., 7.0"
                   value={companyFormData.eligibilityCriteria.minimumCGPA}
                   onChange={handleCompanyFormChange}
                   required
@@ -520,7 +511,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="number"
                   name="eligibilityCriteria.allowedBacklogs"
-                  placeholder="e.g., 0"
                   value={companyFormData.eligibilityCriteria.allowedBacklogs}
                   onChange={handleCompanyFormChange}
                   className="w-full px-3 py-2 border-2 border-purple-200 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
@@ -533,7 +523,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="text"
                   name="eligibilityCriteria.courses"
-                  placeholder="e.g., B.Tech, B.E (comma separated)"
                   value={companyFormData.eligibilityCriteria.courses}
                   onChange={handleCompanyFormChange}
                   className="w-full px-3 py-2 border-2 border-purple-200 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
@@ -544,7 +533,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="text"
                   name="eligibilityCriteria.branches"
-                  placeholder="e.g., CSE, IT, ECE (comma separated)"
                   value={companyFormData.eligibilityCriteria.branches}
                   onChange={handleCompanyFormChange}
                   className="w-full px-3 py-2 border-2 border-purple-200 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
@@ -556,7 +544,6 @@ export default function PostOpportunityPage() {
               <input
                 type="text"
                 name="eligibilityCriteria.graduationYear"
-                placeholder="e.g., 2024, 2025 (comma separated)"
                 value={companyFormData.eligibilityCriteria.graduationYear}
                 onChange={handleCompanyFormChange}
                 className="w-full px-3 py-2 border-2 border-purple-200 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
@@ -578,13 +565,13 @@ export default function PostOpportunityPage() {
               <div>
                 <label className="block text-sm font-medium text-indigo-700 mb-1">Registration Start *</label>
                 <input
-                  type="datetime-local"
+                  type="date"
                   name="timeline.registrationStartDate"
                   value={companyFormData.timeline.registrationStartDate}
-                  onChange={handleCompanyFormChange}
-                  required
-                  className="w-full px-3 py-2 border-2 border-indigo-200 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                  readOnly
+                  className="w-full px-3 py-2 border-2 border-indigo-200 rounded-md bg-gray-50 text-gray-700 cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
                 />
+            
               </div>
               <div>
                 <label className="block text-sm font-medium text-indigo-700 mb-1">Registration End *</label>
@@ -626,7 +613,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="text"
                   name="contactPerson.name"
-                  placeholder="HR Manager Name"
                   value={companyFormData.contactPerson.name}
                   onChange={handleCompanyFormChange}
                   className="w-full px-3 py-2 border-2 border-pink-200 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition-all"
@@ -637,7 +623,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="email"
                   name="contactPerson.email"
-                  placeholder="hr@company.com"
                   value={companyFormData.contactPerson.email}
                   onChange={handleCompanyFormChange}
                   className="w-full px-3 py-2 border-2 border-pink-200 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition-all"
@@ -648,7 +633,6 @@ export default function PostOpportunityPage() {
                 <input
                   type="tel"
                   name="contactPerson.phone"
-                  placeholder="9876543210"
                   value={companyFormData.contactPerson.phone}
                   onChange={handleCompanyFormChange}
                   className="w-full px-3 py-2 border-2 border-pink-200 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition-all"

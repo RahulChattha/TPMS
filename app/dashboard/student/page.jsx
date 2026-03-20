@@ -9,6 +9,8 @@ export default function StudentDashboard() {
   const router = useRouter();
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [jobs, setJobs] = useState([]);
+  const [jobsLoading, setJobsLoading] = useState(false);
 
    // Check if user is logged in
   useEffect(() => {
@@ -33,6 +35,95 @@ export default function StudentDashboard() {
       setLoading(false);
     }
   }, [router]);
+
+  // Function to check if student is eligible for a job
+  const checkEligibility = (company, student) => {
+    // Check CGPA
+    if (student.academicInfo.cgpa < company.eligibilityCriteria.minimumCGPA) {
+      return false;
+    }
+
+    // Check branches (if specified - empty array means no branch restrictions)
+    if (company.eligibilityCriteria.branches && company.eligibilityCriteria.branches.length > 0) {
+      if (!company.eligibilityCriteria.branches.includes(student.academicInfo.branch)) {
+        return false;
+      }
+    }
+
+    // Check courses (if specified - empty array means no course restrictions)
+    if (company.eligibilityCriteria.courses && company.eligibilityCriteria.courses.length > 0) {
+      if (!company.eligibilityCriteria.courses.includes(student.academicInfo.course)) {
+        return false;
+      }
+    }
+
+    // Check graduation year (if specified - empty array means no year restrictions)
+    if (company.eligibilityCriteria.graduationYear && company.eligibilityCriteria.graduationYear.length > 0) {
+      if (!company.eligibilityCriteria.graduationYear.includes(student.academicInfo.expectedGraduationYear)) {
+        return false;
+      }
+    }
+
+    // Check backlogs (assuming backlogs field exists, default to 0 if not)
+    const studentBacklogs = student.academicInfo.backlogs || 0;
+    if (studentBacklogs > company.eligibilityCriteria.allowedBacklogs) {
+      return false;
+    }
+
+    // Check gap year (assuming no gap year if admission year + 4 >= expected graduation year)
+    const expectedDuration = 4; // Assuming 4-year course
+    const hasGapYear = student.academicInfo.expectedGraduationYear > (student.academicInfo.yearOfAdmission + expectedDuration);
+    if (hasGapYear && !company.eligibilityCriteria.gapYearAllowed) {
+      return false;
+    }
+
+    // Check if registration is still open
+    const now = new Date();
+    const registrationOpen = now >= new Date(company.timeline.registrationStartDate) && 
+                           now <= new Date(company.timeline.registrationEndDate) &&
+                           company.status === 'Active';
+    if (!registrationOpen) {
+      return false;
+    }
+
+    return true;
+  };
+
+  // Fetch eligible jobs
+  const fetchJobs = async () => {
+    if (!userData) return;
+
+    setJobsLoading(true);
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await fetch('/api/Company?status=Active', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        // Filter jobs based on eligibility
+        const eligibleJobs = data.data.filter(company => checkEligibility(company, userData));
+        setJobs(eligibleJobs);
+      } else {
+        console.error('Failed to fetch jobs');
+      }
+    } catch (error) {
+      console.error('Error fetching jobs:', error);
+    } finally {
+      setJobsLoading(false);
+    }
+  };
+
+  // Fetch jobs when userData is available
+  useEffect(() => {
+    if (userData) {
+      fetchJobs();
+    }
+  }, [userData]);
 
   const handleLogout = () => {
     localStorage.removeItem('authToken');
@@ -213,16 +304,56 @@ export default function StudentDashboard() {
           </div>
         </div>
 
-        {/* Recent Activity */}
+        {/*Activities */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
-          <div className="text-center py-8">
-            <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <p className="mt-4 text-gray-500">No recent activity</p>
-            <p className="text-sm text-gray-400">Start applying to jobs to see your activity here</p>
-          </div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Available Job Opportunities</h3>
+          {jobsLoading ? (
+            <div className="text-center py-8">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+              <p className="mt-4 text-gray-600">Loading opportunities...</p>
+            </div>
+          ) : jobs.length > 0 ? (
+            <div className="space-y-4">
+              {jobs.map((job) => (
+                <div key={job._id} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <h4 className="text-lg font-semibold text-gray-900">{job.companyName}</h4>
+                      <p className="text-blue-600 font-medium">{job.jobDetails.jobRole}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-lg font-bold text-green-600">₹{job.packageDetails.ctc.toLocaleString()}</p>
+                      <p className="text-sm text-gray-500">CTC</p>
+                    </div>
+                  </div>
+                  <p className="text-gray-600 text-sm mb-3 line-clamp-2">{job.jobDetails.jobDescription}</p>
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                      {job.jobDetails.jobType}
+                    </span>
+                    <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
+                      {job.jobDetails.workMode}
+                    </span>
+                    <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">
+                      Min CGPA: {job.eligibilityCriteria.minimumCGPA}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center text-sm text-gray-500">
+                    <span>Applications: {job.appliedStudents?.length || 0}</span>
+                    <span>Deadline: {new Date(job.timeline.registrationEndDate).toLocaleDateString()}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <p className="mt-4 text-gray-500">No eligible opportunities available</p>
+              <p className="text-sm text-gray-400">Check back later for new job postings</p>
+            </div>
+          )}
         </div>
       </main>
     </div>
