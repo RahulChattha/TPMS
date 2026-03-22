@@ -291,15 +291,16 @@ export default function ManageCompaniesPage() {
           ) : (
             <ul className="divide-y divide-gray-200">
               {companies.map((company) => (
-                <li key={company._id} className="px-6 py-4 hover:bg-gray-50 cursor-pointer">
-                  <Link href={`/dashboard/admin/manage-companies/${company._id}`}>
-                    <div className="flex items-center justify-between">
-                      <div className="flex-1">
-                        <div className="flex items-center">
-                          <div className="flex-1">
-                            <h3 className="text-lg font-medium text-gray-900">
+                <li key={company._id} className="px-6 py-4 hover:bg-gray-50">
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center">
+                        <div className="flex-1">
+                          <Link href={`/dashboard/admin/manage-companies/${company._id}`}>
+                            <h3 className="text-lg font-medium text-blue-600 hover:text-blue-800 cursor-pointer">
                               {company.companyName}
                             </h3>
+                          </Link>
                           <p className="text-sm text-gray-600">
                             {company.jobDetails.jobRole} • {company.industry}
                           </p>
@@ -334,7 +335,6 @@ export default function ManageCompaniesPage() {
                       </div>
                     </div>
                   </div>
-                  </Link>
                 </li>
               ))}
             </ul>

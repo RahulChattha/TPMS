@@ -186,5 +186,5 @@ studentSchema.virtual('fullName').get(function() {
 
 
 
-export const Student = mongoose.models.Students || mongoose.model("Students", studentSchema);
+export const Student = mongoose.models.Student || mongoose.model("Student", studentSchema);
 

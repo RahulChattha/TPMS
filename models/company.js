@@ -174,6 +174,12 @@ const companySchema = new Schema({
     email: String,
     phone: String
   },
+
+  selectedStudentsFile: {
+    fileName: String,
+    fileUrl: String,
+    uploadedAt: Date
+  },
   
   postedBy: {
     type: mongoose.Schema.Types.ObjectId,
