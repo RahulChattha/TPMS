@@ -234,16 +234,19 @@ export async function GET(request) {
 
     // Get query parameters
     const { searchParams } = new URL(request.url);
-    const status = searchParams.get('status') || 'Active';
+    const status = searchParams.get('status') || 'all'; // Changed default to 'all'
     const industry = searchParams.get('industry');
     const page = parseInt(searchParams.get('page')) || 1;
     const limit = 10;
     const skip = (page - 1) * limit;
 
     // Build filter
-    const filter = { status };
+    const filter = {};
+    if (status && status !== 'all') {
+      filter.status = status;
+    }
     
-    if (industry) {
+    if (industry && industry !== 'all') {
       filter.industry = industry;
     }
 

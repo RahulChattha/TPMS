@@ -242,13 +242,20 @@ export default function AdminDashboard() {
           {/* Quick Actions */}
           <div className="bg-white rounded-lg shadow p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <Link 
                 href="/dashboard/admin/manage-students"
                 className="text-left px-4 py-3 bg-purple-50 hover:bg-purple-100 rounded-md transition-colors block"
               >
                 <div className="font-medium text-purple-900">Manage Students</div>
                 <div className="text-sm text-purple-600">View all students</div>
+              </Link>
+              <Link 
+                href="/dashboard/admin/manage-companies"
+                className="text-left px-4 py-3 bg-indigo-50 hover:bg-indigo-100 rounded-md transition-colors block"
+              >
+                <div className="font-medium text-indigo-900">Manage Companies</div>
+                <div className="text-sm text-indigo-600">View posted opportunities</div>
               </Link>
               <Link 
                 href="/dashboard/admin/post-opportunity"

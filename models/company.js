@@ -147,6 +147,27 @@ const companySchema = new Schema({
     selectedAt: Date
   }],
 
+  // Communications/Updates
+  communications: [{
+    message: {
+      type: String,
+      required: true
+    },
+    sentBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Admin',
+      required: true
+    },
+    sentAt: {
+      type: Date,
+      default: Date.now
+    },
+    recipientCount: {
+      type: Number,
+      default: 0
+    }
+  }],
+
   // Additional Info
   contactPerson: {
     name: String,
