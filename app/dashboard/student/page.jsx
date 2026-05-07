@@ -288,15 +288,24 @@ export default function StudentDashboard() {
           <div className="bg-white rounded-lg shadow p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
             <div className="space-y-3">
-              <button className="w-full text-left px-4 py-3 bg-blue-50 hover:bg-blue-100 rounded-md transition-colors">
+              <button 
+                onClick={() => router.push('/dashboard/student/browse-jobs')}
+                className="w-full text-left px-4 py-3 bg-blue-50 hover:bg-blue-100 rounded-md transition-colors"
+              >
                 <div className="font-medium text-blue-900">Browse Jobs</div>
                 <div className="text-sm text-blue-600">Find new opportunities</div>
               </button>
-              <button className="w-full text-left px-4 py-3 bg-green-50 hover:bg-green-100 rounded-md transition-colors">
+              <button 
+                onClick={() => router.push('/dashboard/student/my-applications')}
+                className="w-full text-left px-4 py-3 bg-green-50 hover:bg-green-100 rounded-md transition-colors"
+              >
                 <div className="font-medium text-green-900">My Applications</div>
                 <div className="text-sm text-green-600">Track your progress</div>
               </button>
-              <button className="w-full text-left px-4 py-3 bg-purple-50 hover:bg-purple-100 rounded-md transition-colors">
+              <button 
+                onClick={() => router.push('/dashboard/student/profile')}
+                className="w-full text-left px-4 py-3 bg-purple-50 hover:bg-purple-100 rounded-md transition-colors"
+              >
                 <div className="font-medium text-purple-900">Update Resume</div>
                 <div className="text-sm text-purple-600">Keep profile updated</div>
               </button>

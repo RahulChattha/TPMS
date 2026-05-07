@@ -134,6 +134,11 @@ const studentSchema = new Schema({
         default: 'Applied'
       }
     }],
+    resume: {
+      fileName: String,
+      fileUrl: String,
+      uploadedAt: Date
+    },
     placementStatus: {
       type: String,
       enum: ['Not Placed', 'Placed', 'Higher Studies', 'Not Interested'],

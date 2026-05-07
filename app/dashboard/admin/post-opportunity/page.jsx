@@ -42,7 +42,7 @@ export default function PostOpportunityPage() {
       graduationYear: ''
     },
     timeline: {
-      registrationStartDate: new Date().toISOString().split('T')[0], // Set to today's date
+      registrationStartDate: new Date().toISOString().split('T')[0], 
       registrationEndDate: '',
       driveDate: ''
     },

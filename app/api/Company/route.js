@@ -88,9 +88,24 @@ export async function POST(request) {
       }
     }
 
-    // Validate dates
-    const registrationStart = new Date(body.timeline.registrationStartDate);
-    const registrationEnd = new Date(body.timeline.registrationEndDate);
+    // Parse date strings as local-time values to avoid timezone mismatches
+    const parseLocalDate = (dateString) => {
+      if (!dateString) return new Date(dateString);
+      return new Date(dateString.includes('T') ? dateString : `${dateString}T00:00`);
+    };
+
+    const registrationStart = parseLocalDate(body.timeline.registrationStartDate);
+    const registrationEnd = parseLocalDate(body.timeline.registrationEndDate);
+
+    if (isNaN(registrationStart.getTime()) || isNaN(registrationEnd.getTime())) {
+      return NextResponse.json(
+        {
+          message: 'Validation error',
+          error: 'Invalid registration dates provided'
+        },
+        { status: 400 }
+      );
+    }
 
     if (registrationStart >= registrationEnd) {
       return NextResponse.json(
